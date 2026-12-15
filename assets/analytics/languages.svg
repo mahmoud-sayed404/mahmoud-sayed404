@@ -1,0 +1,116 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="324.0" height="139.0" viewBox="0 0 324.0 139.0"><defs><clipPath id="analytics-rounded"><rect x="12" y="12" width="300.0" height="115.0" rx="15" /></clipPath></defs><rect x="12" y="12" width="300.0" height="115.0" rx="15" fill="none" stroke="#70a5eb" stroke-width="20" opacity="0.035"><animate attributeName="opacity" values="0.025;0.11;0.025" dur="4s" repeatCount="indefinite" /></rect><rect x="12" y="12" width="300.0" height="115.0" rx="15" fill="none" stroke="#70a5eb" stroke-width="16" opacity="0.035"><animate attributeName="opacity" values="0.025;0.11;0.025" dur="4s" repeatCount="indefinite" /></rect><rect x="12" y="12" width="300.0" height="115.0" rx="15" fill="none" stroke="#70a5eb" stroke-width="12" opacity="0.035"><animate attributeName="opacity" values="0.025;0.11;0.025" dur="4s" repeatCount="indefinite" /></rect><rect x="12" y="12" width="300.0" height="115.0" rx="15" fill="none" stroke="#70a5eb" stroke-width="8" opacity="0.035"><animate attributeName="opacity" values="0.025;0.11;0.025" dur="4s" repeatCount="indefinite" /></rect><rect x="12" y="12" width="300.0" height="115.0" rx="15" fill="none" stroke="#70a5eb" stroke-width="4" opacity="0.035"><animate attributeName="opacity" values="0.025;0.32;0.025" dur="4s" repeatCount="indefinite" /></rect><g clip-path="url(#analytics-rounded)"><svg width="300.0" height="115.0" viewBox="0.0 0.0 300.0 115.0" fill="none" role="img" aria-labelledby="descId" x="12" y="12">
+        <title id="titleId" />
+        <desc id="descId" />
+        <style>
+          .header {
+            font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
+            fill: #70a5fd;
+            animation: fadeInAnimation 0.8s ease-in-out forwards;
+          }
+          @supports(-moz-appearance: auto) {
+            /* Selector detects Firefox */
+            .header { font-size: 15.5px; }
+          }
+          
+    @keyframes slideInAnimation {
+      from {
+        width: 0;
+      }
+      to {
+        width: calc(100%-100px);
+      }
+    }
+    @keyframes growWidthAnimation {
+      from {
+        width: 0;
+      }
+      to {
+        width: 100%;
+      }
+    }
+    .stat {
+      font: 600 14px 'Segoe UI', Ubuntu, "Helvetica Neue", Sans-Serif; fill: #38bdae;
+    }
+    @supports(-moz-appearance: auto) {
+      /* Selector detects Firefox */
+      .stat { font-size:12px; }
+    }
+    .bold { font-weight: 700 }
+    .lang-name {
+      font: 400 11px "Segoe UI", Ubuntu, Sans-Serif;
+      fill: #38bdae;
+    }
+    .stagger {
+      opacity: 0;
+      animation: fadeInAnimation 0.3s ease-in-out forwards;
+    }
+    #rect-mask rect{
+      animation: slideInAnimation 1s ease-in-out forwards;
+    }
+    .lang-progress{
+      animation: growWidthAnimation 0.6s ease-in-out forwards;
+    }
+    
+
+          
+      /* Animations */
+      @keyframes scaleInAnimation {
+        from {
+          transform: translate(-5px, 5px) scale(0);
+        }
+        to {
+          transform: translate(-5px, 5px) scale(1);
+        }
+      }
+      @keyframes fadeInAnimation {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+    
+          * { animation-duration: 0s !important; animation-delay: 0s !important; }
+        </style>
+
+        
+
+        <rect data-testid="card-bg" x="0.5" y="0.5" rx="15" height="99%" stroke="#e4e2e2" width="299" fill="#1a1b27" stroke-opacity="0" />
+
+        
+      <g data-testid="card-title" transform="translate(25, 35)">
+        <g transform="translate(0, 0)">
+      <text x="0" y="0" class="header" data-testid="header">Most Used Languages</text>
+    </g>
+      </g>
+    
+
+        <g data-testid="main-card-body" transform="translate(0, 55)">
+          
+    <svg data-testid="lang-items" x="25">
+      
+  
+      <mask id="rect-mask">
+          <rect x="0" y="0" width="250" height="8" fill="white" rx="5" />
+        </mask>
+        
+        <rect mask="url(#rect-mask)" data-testid="lang-progress" x="0" y="0" width="250" height="8" fill="#f34b7d" />
+      
+      
+    <g transform="translate(0, 25)">
+      <g transform="translate(0, 0)"><g transform="translate(0, 0)">
+    <g class="stagger" style="animation-delay: 450ms">
+      <circle cx="5" cy="6" r="5" fill="#f34b7d" />
+      <text data-testid="lang-name" x="15" y="10" class="lang-name">
+        C++ 100.00%
+      </text>
+    </g>
+  </g></g>
+    </g>
+  
+    </svg>
+  
+        </g>
+      </svg></g><rect x="12.5" y="12.5" width="299.0" height="114.0" rx="15" fill="none" stroke="#70a5eb" opacity=".25"><animate attributeName="opacity" values=".2;.8;.2" dur="4s" repeatCount="indefinite" /></rect></svg>
