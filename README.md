@@ -2,7 +2,7 @@
 
 # Hi, I'm Mahmoud M Sayed
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&pause=1000&color=38BDF8&center=true&vCenter=true&width=650&lines=Computer+Science+Student;Aspiring+Machine+Learning+Engineer;Python+%7C+C%2B%2B+%7C+Problem+Solving;Building+Data-Driven+Solutions)](https://github.com/mahmoud-sayed404)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&pause=1000&color=38BDF8&center=true&vCenter=true&width=650&lines=Computer+Science+Student;Aspiring+Machine+Learning+Engineer;Python+%7C+C%2B%2B+%7C+Problem+Solving)](https://github.com/mahmoud-sayed404)
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mahmoud-mohamed-089a68341)
 [![GitHub](https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github)](https://github.com/mahmoud-sayed404)
@@ -11,7 +11,7 @@
 
 ## About Me
 
-I'm a Computer Science student based in Egypt, focused on Artificial Intelligence and Machine Learning. I enjoy solving problems, exploring the mathematics behind ML algorithms, and building practical data-driven projects.
+I'm a Computer Science student based in Egypt, focused on Artificial Intelligence and Machine Learning. I enjoy solving problems, exploring the mathematics behind ML algorithms.
 
 - Currently exploring machine learning, model evaluation, and end-to-end ML pipelines.
 - Building a strong foundation in C++, data structures, and algorithms.
