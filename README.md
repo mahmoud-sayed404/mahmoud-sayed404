@@ -3,7 +3,7 @@
 
 <img src="https://capsule-render.vercel.app/api?type=waving&height=220&color=0:0D1117,50:059669,100:34D399&text=Mahmoud%20M%20Sayed&fontSize=42&fontColor=FFFFFF&fontAlignY=35&desc=Computer%20Science%20%7C%20Artificial%20Intelligence%20%7C%20Machine%20Learning&descAlignY=58&descSize=14" width="100%" />
 
-<img src="https://github.com/mahmoud-sayed404.png" width="125" alt="Mahmoud M Sayed" />
+<img src="https://wsrv.nl/?url=github.com/mahmoud-sayed404.png&w=300&h=300&fit=cover&mask=circle&output=png" width="150" height="150" alt="Mahmoud M Sayed" />
 
 <h2>Aspiring AI & Machine Learning Engineer</h2>
 
