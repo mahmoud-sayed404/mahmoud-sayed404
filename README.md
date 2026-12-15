@@ -1,3 +1,4 @@
+
 <div align="center">
 
 # Hi, I'm Mahmoud M Sayed
@@ -7,15 +8,21 @@
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mahmoud-mohamed-089a68341)
 [![GitHub](https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github)](https://github.com/mahmoud-sayed404)
 
+![Profile Views](https://komarev.com/ghpvc/?username=mahmoud-sayed404&color=38BDF8&style=flat-square&label=Profile+Views)
+
 </div>
+
+---
 
 ## About Me
 
-I'm a Computer Science student based in Egypt, focused on Artificial Intelligence and Machine Learning. I enjoy solving problems, exploring the mathematics behind ML algorithms.
+I'm a Computer Science student based in Egypt, focused on Artificial Intelligence and Machine Learning. I enjoy solving problems and exploring the mathematics behind ML algorithms.
 
 - Currently exploring machine learning, model evaluation, and end-to-end ML pipelines.
 - Building a strong foundation in C++, data structures, and algorithms.
 - Interested in turning real-world data into useful predictions.
+
+---
 
 ## Technical Toolkit
 
@@ -30,6 +37,8 @@ I'm a Computer Science student based in Egypt, focused on Artificial Intelligenc
 
 </div>
 
+---
+
 ## Featured Projects
 
 | Project | Focus |
@@ -39,26 +48,77 @@ I'm a Computer Science student based in Egypt, focused on Artificial Intelligenc
 | [Cpp-Projects](https://github.com/mahmoud-sayed404/Cpp-Projects) | C++ programming practice |
 | [Computer Graphics Project](https://github.com/mahmoud-sayed404/Computer-Graphics-Project) | Computer graphics programming |
 
+---
+
 ## GitHub Analytics
 
 <div align="center">
 
-[![GitHub stats](https://raw.githubusercontent.com/mahmoud-sayed404/mahmoud-sayed404/main/assets/analytics/stats.svg)](https://github.com/mahmoud-sayed404)
+<table width="100%">
+<tr>
+<td align="center" width="25%">
+<h2>88</h2>
+<sub>Yearly Contributions</sub>
+</td>
+<td align="center" width="25%">
+<h2>51</h2>
+<sub>December Commits</sub>
+</td>
+<td align="center" width="25%">
+<h2>5</h2>
+<sub>Repos Contributed To in Dec.</sub>
+</td>
+<td align="center" width="25%">
+<h2>3</h2>
+<sub>Repos Created in Dec.</sub>
+</td>
+</tr>
+</table>
 
-[![Top languages](https://raw.githubusercontent.com/mahmoud-sayed404/mahmoud-sayed404/main/assets/analytics/languages.svg)](https://github.com/mahmoud-sayed404?tab=repositories)
+<sub>Activity snapshot · December 15, 2026</sub>
 
-[![GitHub streak](https://raw.githubusercontent.com/mahmoud-sayed404/mahmoud-sayed404/main/assets/analytics/streak.svg)](https://github.com/mahmoud-sayed404)
+<br />
+
+[![GitHub Stats](https://raw.githubusercontent.com/mahmoud-sayed404/mahmoud-sayed404/main/assets/analytics/stats.svg)](https://github.com/mahmoud-sayed404)
+
+[![Top Languages](https://raw.githubusercontent.com/mahmoud-sayed404/mahmoud-sayed404/main/assets/analytics/languages.svg)](https://github.com/mahmoud-sayed404?tab=repositories)
+
+[![GitHub Streak](https://raw.githubusercontent.com/mahmoud-sayed404/mahmoud-sayed404/main/assets/analytics/streak.svg)](https://github.com/mahmoud-sayed404)
 
 </div>
+
+---
+
+## Contribution Activity
+
+<div align="center">
+
+[![Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=mahmoud-sayed404&bg_color=0d1117&color=38bdf8&line=38bdf8&point=ffffff&area=true&hide_border=true)](https://github.com/mahmoud-sayed404)
+
+<img src="https://ghchart.rshah.org/38BDF8/mahmoud-sayed404" alt="GitHub Contribution Calendar" width="100%" />
+
+</div>
+
+---
 
 ## Let's Connect
 
 I'm interested in learning, collaborating on AI and ML projects, and connecting with other developers.
 
+<div align="center">
+
 [![LinkedIn](https://img.shields.io/badge/Let's_connect-LinkedIn-0077B5?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/mahmoud-mohamed-089a68341)
+
+[![GitHub](https://img.shields.io/badge/GitHub-mahmoud--sayed404-181717?style=for-the-badge&logo=github)](https://github.com/mahmoud-sayed404)
+
+</div>
 
 ---
 
 <div align="center">
+
 <sub>Keep learning. Keep building.</sub>
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=38BDF8&height=100&section=footer" width="100%" />
+
 </div>
