@@ -1,64 +1,296 @@
-<div align="center">
+name: Animated GitHub Analytics
 
-# Hi, I'm Mahmoud M Sayed
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 2 * * *'
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&pause=1000&color=38BDF8&center=true&vCenter=true&width=650&lines=Computer+Science+Student;Aspiring+Machine+Learning+Engineer;Python+%7C+C%2B%2B+%7C+Problem+Solving)](https://github.com/mahmoud-sayed404)
+permissions:
+  contents: write
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mahmoud-mohamed-089a68341)
-[![GitHub](https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github)](https://github.com/mahmoud-sayed404)
+concurrency:
+  group: animated-analytics
+  cancel-in-progress: false
 
-</div>
+jobs:
+  generate:
+    runs-on: ubuntu-latest
 
-## About Me
+    steps:
+      - uses: actions/checkout@v4
 
-I'm a Computer Science student based in Egypt, focused on Artificial Intelligence and Machine Learning. I enjoy solving problems, exploring the mathematics behind ML algorithms.
+      - name: Fetch cards and add animated glow
+        shell: bash
+        run: |
+          python - <<'PY'
+          import pathlib
+          import urllib.request
+          import urllib.parse
+          import xml.etree.ElementTree as ET
+          import re
+          import time
 
-- Currently exploring machine learning, model evaluation, and end-to-end ML pipelines.
-- Building a strong foundation in C++, data structures, and algorithms.
-- Interested in turning real-world data into useful predictions.
+          NS = 'http://www.w3.org/2000/svg'
+          ET.register_namespace('', NS)
+          ET.register_namespace('xlink', 'http://www.w3.org/1999/xlink')
 
-## Technical Toolkit
+          def tag(n):
+              return '{' + NS + '}' + n
 
-<div align="center">
+          user = 'mahmoud-sayed404'
 
-[![Skills](https://skillicons.dev/icons?i=python,cpp,sklearn,git,github,vscode&theme=dark)](https://github.com/mahmoud-sayed404)
+          common = dict(
+              theme='tokyonight',
+              hide_border='true',
+              border_radius='15',
+              bg_color='00000000'
+          )
 
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=flat-square)
-![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white)
+          cards = {
+              'stats': (
+                  'https://github-readme-stats.vercel.app/api',
+                  dict(username=user, show_icons='true',
+                       disable_animations='true')
+              ),
+              'languages': (
+                  'https://github-readme-stats.vercel.app/api/top-langs/',
+                  dict(username=user, layout='compact',
+                       disable_animations='true')
+              ),
+              'streak': (
+                  'https://streak-stats.demolab.com/',
+                  dict(user=user)
+              ),
+          }
 
-</div>
+          out = pathlib.Path('assets/analytics')
+          out.mkdir(parents=True, exist_ok=True)
 
-## Featured Projects
+          def generate(name, endpoint, params):
 
-| Project | Focus |
-| --- | --- |
-| [Olist Late Delivery Risk Predictor](https://github.com/abdullah-626/late-delivery-risk-olist) | Collaborative machine learning project for predicting e-commerce delivery delays |
-| [Cpp-DSA](https://github.com/mahmoud-sayed404/Cpp-DSA) | Data structures and algorithms in C++ |
-| [Cpp-Projects](https://github.com/mahmoud-sayed404/Cpp-Projects) | C++ programming practice |
-| [Computer Graphics Project](https://github.com/mahmoud-sayed404/Computer-Graphics-Project) | Computer graphics programming |
+              url = endpoint + '?' + urllib.parse.urlencode(common | params)
 
-## GitHub Analytics
+              req = urllib.request.Request(
+                  url,
+                  headers={'User-Agent': 'GitHub Analytics Workflow'}
+              )
 
-<div align="center">
+              with urllib.request.urlopen(req, timeout=45) as r:
+                  original = ET.fromstring(r.read())
 
-[![GitHub stats](https://raw.githubusercontent.com/mahmoud-sayed404/mahmoud-sayed404/main/assets/analytics/stats.svg)](https://github.com/mahmoud-sayed404)
+              if original.tag != tag('svg'):
+                  raise ValueError('Not an SVG')
 
-[![Top languages](https://raw.githubusercontent.com/mahmoud-sayed404/mahmoud-sayed404/main/assets/analytics/languages.svg)](https://github.com/mahmoud-sayed404?tab=repositories)
+              content = ' '.join(original.itertext()).lower()
 
-[![GitHub streak](https://raw.githubusercontent.com/mahmoud-sayed404/mahmoud-sayed404/main/assets/analytics/streak.svg)](https://github.com/mahmoud-sayed404)
+              if any(x in content for x in (
+                  'something went wrong',
+                  'rate limit',
+                  'could not fetch',
+                  'error fetching',
+                  'maximum retries'
+              )):
+                  raise ValueError('Provider returned an error card')
 
-</div>
+              vb = original.get('viewBox')
 
-## Let's Connect
+              if vb:
+                  x, y, w, h = map(float, re.split(r'[ ,]+', vb.strip()))
+              else:
+                  x = y = 0
+                  w, h = [
+                      float(re.match(r'[0-9.]+', original.get(k)).group())
+                      for k in ('width', 'height')
+                  ]
 
-I'm interested in learning, collaborating on AI and ML projects, and connecting with other developers.
+              if w <= 0 or h <= 0:
+                  raise ValueError('Invalid dimensions')
 
-[![LinkedIn](https://img.shields.io/badge/Let's_connect-LinkedIn-0077B5?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/mahmoud-mohamed-089a68341)
+              pad = 15
 
----
+              root = ET.Element(tag('svg'), {
+                  'width': str(w + 2 * pad),
+                  'height': str(h + 2 * pad),
+                  'viewBox': f'0 0 {w + 2 * pad} {h + 2 * pad}'
+              })
 
-<div align="center">
-<sub>Keep learning. Keep building.</sub>
-</div>
+              defs = ET.SubElement(root, tag('defs'))
+
+              # Gradient background
+              gradient = ET.SubElement(defs, tag('linearGradient'), {
+                  'id': 'analytics-bg',
+                  'x1': '0%',
+                  'y1': '0%',
+                  'x2': '100%',
+                  'y2': '100%'
+              })
+
+              ET.SubElement(gradient, tag('stop'), {
+                  'offset': '0%',
+                  'stop-color': '#253453'
+              })
+
+              ET.SubElement(gradient, tag('stop'), {
+                  'offset': '100%',
+                  'stop-color': '#111322'
+              })
+
+              # Rounded corners
+              clip = ET.SubElement(defs, tag('clipPath'), {
+                  'id': 'analytics-rounded'
+              })
+
+              ET.SubElement(clip, tag('rect'), {
+                  'x': str(pad),
+                  'y': str(pad),
+                  'width': str(w),
+                  'height': str(h),
+                  'rx': '18'
+              })
+
+              phase = {
+                  'stats': '0s',
+                  'languages': '-1.6s',
+                  'streak': '-3.2s'
+              }[name]
+
+              # Animated outer glow
+              for i in range(5, 0, -1):
+
+                  glow = ET.SubElement(root, tag('rect'), {
+                      'x': str(pad),
+                      'y': str(pad),
+                      'width': str(w),
+                      'height': str(h),
+                      'rx': '18',
+                      'fill': 'none',
+                      'stroke': '#70a5eb',
+                      'stroke-width': str(i * 4),
+                      'opacity': '.035'
+                  })
+
+                  ET.SubElement(glow, tag('animate'), {
+                      'attributeName': 'opacity',
+                      'values': f'0.025;{0.11 if i > 1 else 0.32};0.025',
+                      'dur': '5s',
+                      'begin': phase,
+                      'repeatCount': 'indefinite'
+                  })
+
+              group = ET.SubElement(root, tag('g'), {
+                  'clip-path': 'url(#analytics-rounded)'
+              })
+
+              ET.SubElement(group, tag('rect'), {
+                  'x': str(pad),
+                  'y': str(pad),
+                  'width': str(w),
+                  'height': str(h),
+                  'rx': '18',
+                  'fill': 'url(#analytics-bg)'
+              })
+
+              original.set('x', str(pad))
+              original.set('y', str(pad))
+              original.set('width', str(w))
+              original.set('height', str(h))
+              original.set('viewBox', f'{x} {y} {w} {h}')
+
+              # Glass lighting effect
+              shine = ET.SubElement(defs, tag('radialGradient'), {
+                  'id': 'analytics-shine',
+                  'cx': '10%',
+                  'cy': '0%',
+                  'r': '85%'
+              })
+
+              ET.SubElement(shine, tag('stop'), {
+                  'offset': '0%',
+                  'stop-color': '#7aa2f7',
+                  'stop-opacity': '.14'
+              })
+
+              ET.SubElement(shine, tag('stop'), {
+                  'offset': '100%',
+                  'stop-color': '#bb9af7',
+                  'stop-opacity': '0'
+              })
+
+              ET.SubElement(group, tag('rect'), {
+                  'x': str(pad),
+                  'y': str(pad),
+                  'width': str(w),
+                  'height': str(h),
+                  'fill': 'url(#analytics-shine)'
+              })
+
+              group.append(original)
+
+              # Animated blue and purple border
+              edge = ET.SubElement(root, tag('rect'), {
+                  'x': str(pad + .5),
+                  'y': str(pad + .5),
+                  'width': str(w - 1),
+                  'height': str(h - 1),
+                  'rx': '18',
+                  'fill': 'none',
+                  'stroke': '#70a5eb',
+                  'opacity': '.25'
+              })
+
+              ET.SubElement(edge, tag('animate'), {
+                  'attributeName': 'opacity',
+                  'values': '.2;.8;.2',
+                  'dur': '5s',
+                  'begin': phase,
+                  'repeatCount': 'indefinite'
+              })
+
+              ET.SubElement(edge, tag('animate'), {
+                  'attributeName': 'stroke',
+                  'values': '#70a5eb;#bb9af7;#70a5eb',
+                  'dur': '5s',
+                  'begin': phase,
+                  'repeatCount': 'indefinite'
+              })
+
+              return ET.tostring(
+                  root,
+                  encoding='utf-8',
+                  xml_declaration=True
+              )
+
+          # Generate all analytics cards
+          for name, (endpoint, params) in cards.items():
+
+              for attempt in range(3):
+
+                  try:
+                      result = generate(name, endpoint, params)
+                      (out / (name + '.svg')).write_bytes(result)
+                      break
+
+                  except Exception as e:
+                      print(f'{name}: attempt {attempt + 1}: {e}')
+
+                      if attempt == 2:
+                          raise
+
+                      time.sleep(10 * (attempt + 1))
+
+          PY
+
+      - name: Commit updated cards
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+          git add assets/analytics
+
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+
+          git commit -m 'Update animated analytics cards'
+          git pull --rebase origin main
+          git push origin HEAD:main
