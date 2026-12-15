@@ -1,4 +1,4 @@
-<div align="center">
+ <div align="center">
 
 # Hi, I'm Mahmoud M Sayed
 
@@ -43,11 +43,11 @@ I'm a Computer Science student based in Egypt, focused on Artificial Intelligenc
 
 <div align="center">
 
-[![GitHub stats](https://github-readme-stats.vercel.app/api?username=mahmoud-sayed404&show_icons=true&theme=tokyonight&hide_border=true)](https://github.com/mahmoud-sayed404)
-[![Top languages](https://github-readme-stats.vercel.app/api/top-langs/?username=mahmoud-sayed404&layout=compact&theme=tokyonight&hide_border=true)](https://github.com/mahmoud-sayed404?tab=repositories)
+[![GitHub stats](https://github-readme-stats.vercel.app/api?username=mahmoud-sayed404&show_icons=true&theme=tokyonight&hide_border=true&disable_animations=false)](https://github.com/mahmoud-sayed404)
+
+[![Top languages](https://github-readme-stats.vercel.app/api/top-langs/?username=mahmoud-sayed404&layout=compact&theme=tokyonight&hide_border=true&disable_animations=false)](https://github.com/mahmoud-sayed404?tab=repositories)
 
 [![GitHub streak](https://streak-stats.demolab.com?user=mahmoud-sayed404&theme=tokyonight&hide_border=true)](https://github.com/mahmoud-sayed404)
-
 
 </div>
 
