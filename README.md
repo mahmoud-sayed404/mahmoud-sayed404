@@ -1,98 +1,77 @@
 <div align="center">
-<table width="100%">
-<tr>
-<td width="68%" valign="middle">
-<p><sub>RECRUITER SIGNAL BRIEF · mahmoud-sayed404</sub></p>
-<h1>Mahmoud M Sayed</h1>
-<h2>Aspiring Machine Learning Engineer</h2>
-<p>Computer Science student focused on Artificial Intelligence, Machine Learning, and building end-to-end ML pipelines. Interested in the mathematics behind ML and solving real-world problems with data.</p>
-<p><strong>● Learning, building, and sharing work in public</strong></p>
-<p><sub>Based in Egypt</sub></p>
-<a href="https://github.com/mahmoud-sayed404"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github" alt="GitHub" /></a>
-<a href="https://www.linkedin.com/in/mahmoud-mohamed-089a68341"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-</td>
-<td width="32%" align="center" valign="middle"><img src="https://github.com/mahmoud-sayed404.png?size=240" width="180" alt="Mahmoud M Sayed GitHub avatar" /></td>
-</tr>
-</table>
+
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=180&color=0:020617,100:0891b2&text=Mahmoud%20M%20Sayed&fontColor=ffffff&fontSize=42&animation=fadeIn&fontAlignY=38" alt="Mahmoud M Sayed" />
+
+<img src="https://github.com/mahmoud-sayed404.png?size=160" width="110" alt="Mahmoud's avatar" />
+
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&pause=1000&color=22D3EE&center=true&vCenter=true&width=600&lines=Computer+Science+Student;Aspiring+Machine+Learning+Engineer;From+Data+to+Predictions)](https://github.com/mahmoud-sayed404)
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0284C7?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/mahmoud-mohamed-089a68341) [![GitHub](https://img.shields.io/badge/GitHub-Portfolio-0F172A?style=for-the-badge&logo=github)](https://github.com/mahmoud-sayed404)
+
 </div>
 
-## What teams can evaluate quickly
+## 01 / Developer profile
+
+```yaml
+name: Mahmoud M Sayed
+location: Egypt
+role: Computer Science Student
+focus: Artificial Intelligence & Machine Learning
+currently_learning:
+  - End-to-end ML pipelines
+  - Model evaluation
+  - Data structures and algorithms
+```
+
+I enjoy exploring the mathematics behind machine learning, solving problems, and transforming real-world data into useful predictions.
+
+## 02 / Featured build
+
+### [Olist — Late Delivery Risk Predictor](https://github.com/abdullah-626/late-delivery-risk-olist)
+
+A collaborative machine learning project focused on predicting late deliveries in e-commerce.
+
+![Python](https://img.shields.io/badge/Python-0F172A?style=flat-square&logo=python) ![Machine Learning](https://img.shields.io/badge/Machine_Learning-0891B2?style=flat-square) ![Jupyter](https://img.shields.io/badge/Jupyter-0F172A?style=flat-square&logo=jupyter)
 
 <table width="100%">
 <tr>
-<td width="33%" valign="top"><h3>Role fit</h3><p>Machine Learning · Python · Data Science</p></td>
-<td width="33%" valign="top"><h3>Public proof</h3><p>Collaborative ML project · C++ · Computer Graphics</p></td>
-<td width="33%" valign="top"><h3>Engineering foundation</h3><p>Data Structures · Algorithms · Problem Solving</p></td>
+<td width="50%" valign="top"><h3><a href="https://github.com/mahmoud-sayed404/Cpp-DSA">Cpp-DSA</a></h3><p>Data structures, algorithms and problem solving in C++.</p></td>
+<td width="50%" valign="top"><h3><a href="https://github.com/mahmoud-sayed404/Cpp-Projects">Cpp-Projects</a></h3><p>Hands-on C++ programming practice.</p></td>
 </tr>
+<tr><td colspan="2"><h3><a href="https://github.com/mahmoud-sayed404/Computer-Graphics-Project">Computer Graphics Project</a></h3><p>Exploring computer graphics through programming.</p></td></tr>
 </table>
 
-## Proof at a glance
+## 03 / Technical stack
 
-<p align="center">
+| Domain | Tools |
+| --- | --- |
+| Programming | <img src="https://skillicons.dev/icons?i=python,cpp&theme=dark" alt="Python and C++" /> |
+| Machine Learning & Data | ![Scikit-learn](https://img.shields.io/badge/Scikit--learn-0F172A?logo=scikitlearn) ![Pandas](https://img.shields.io/badge/Pandas-0F172A?logo=pandas) ![NumPy](https://img.shields.io/badge/NumPy-0F172A?logo=numpy) ![Matplotlib](https://img.shields.io/badge/Matplotlib-0F172A) |
+| Development | <img src="https://skillicons.dev/icons?i=git,github,vscode&theme=dark" alt="Git, GitHub and VS Code" /> ![Jupyter](https://img.shields.io/badge/Jupyter-0F172A?logo=jupyter) |
+
+## 04 / GitHub telemetry
+
+<div align="center">
+
+<img width="48%" src="https://raw.githubusercontent.com/mahmoud-sayed404/mahmoud-sayed404/main/assets/analytics/stats.svg" alt="GitHub stats" />
+<img width="48%" src="https://raw.githubusercontent.com/mahmoud-sayed404/mahmoud-sayed404/main/assets/analytics/languages.svg" alt="Top languages" />
+
+<img width="75%" src="https://raw.githubusercontent.com/mahmoud-sayed404/mahmoud-sayed404/main/assets/analytics/streak.svg" alt="GitHub streak" />
+
 <picture>
-<source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/stats?username=mahmoud-sayed404&theme=github-dark&v=recruiter-stats-1&mode=light" />
-<img src="https://www.gitskins.com/api/section/stats?username=mahmoud-sayed404&theme=github-dark&v=recruiter-stats-1&mode=dark" width="100%" alt="GitHub proof metrics" />
+<source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/heatmap?username=mahmoud-sayed404&amp;theme=github-dark&amp;mode=light" />
+<img width="100%" src="https://www.gitskins.com/api/section/heatmap?username=mahmoud-sayed404&amp;theme=github-dark&amp;mode=dark" alt="Contribution heatmap" />
 </picture>
-</p>
 
-## Selected work
+</div>
 
-<table width="100%">
-<tr>
-<td width="58%" valign="top">
-<picture>
-<source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/projects?username=mahmoud-sayed404&theme=github-dark&repos=abdullah-626%2Flate-delivery-risk-olist%2Cmahmoud-sayed404%2FCpp-DSA%2Cmahmoud-sayed404%2FCpp-Projects%2Cmahmoud-sayed404%2FComputer-Graphics-Project&v=recruiter-projects-1&mode=light" />
-<img src="https://www.gitskins.com/api/section/projects?username=mahmoud-sayed404&theme=github-dark&repos=abdullah-626%2Flate-delivery-risk-olist%2Cmahmoud-sayed404%2FCpp-DSA%2Cmahmoud-sayed404%2FCpp-Projects%2Cmahmoud-sayed404%2FComputer-Graphics-Project&v=recruiter-projects-1&mode=dark" width="100%" alt="Selected projects" />
-</picture>
-</td>
-<td width="42%" valign="top">
-<p><sub>FEATURED · COLLABORATIVE PROJECT</sub></p>
-<h3><a href="https://github.com/abdullah-626/late-delivery-risk-olist">Olist Late Delivery Risk Predictor</a></h3>
-<p>Collaborative machine learning project for predicting e-commerce delivery delays.</p>
-<p><sub>Python · Machine Learning · Data Analysis</sub></p>
-<p><a href="https://github.com/abdullah-626/late-delivery-risk-olist">Explore repository →</a></p>
-</td>
-</tr>
-</table>
-<table width="100%">
-<tr>
-<td width="33%" valign="top"><h3><a href="https://github.com/mahmoud-sayed404/Cpp-DSA">Cpp-DSA</a></h3><p>Data structures and algorithms in C++.</p></td>
-<td width="33%" valign="top"><h3><a href="https://github.com/mahmoud-sayed404/Cpp-Projects">Cpp-Projects</a></h3><p>Practical C++ programming projects.</p></td>
-<td width="33%" valign="top"><h3><a href="https://github.com/mahmoud-sayed404/Computer-Graphics-Project">Computer Graphics</a></h3><p>Computer graphics programming.</p></td>
-</tr>
-</table>
+## 05 / Connect
 
-## Technical toolkit
+Open to learning, collaborating on AI and ML projects, and connecting with other developers.
 
-<p align="center"><img src="https://skillicons.dev/icons?i=python,cpp,sklearn,git,github,vscode&theme=dark" alt="Technical skills" /></p>
-<table width="100%">
-<tr>
-<td width="33%" valign="top"><h3>Programming</h3>Python · C++</td>
-<td width="33%" valign="top"><h3>Data & ML</h3>Scikit-learn · Pandas · NumPy · Matplotlib</td>
-<td width="33%" valign="top"><h3>Development</h3>Git · GitHub · Jupyter · VS Code</td>
-</tr>
-</table>
-<p align="center">
-<picture>
-<source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/stack?username=mahmoud-sayed404&theme=github-dark&v=recruiter-stack-1&mode=light" />
-<img src="https://www.gitskins.com/api/section/stack?username=mahmoud-sayed404&theme=github-dark&v=recruiter-stack-1&mode=dark" width="100%" alt="Public repository language breakdown" />
-</picture>
-</p>
+[LinkedIn](https://www.linkedin.com/in/mahmoud-mohamed-089a68341) · [Explore my repositories](https://github.com/mahmoud-sayed404?tab=repositories)
 
-## Consistency signal
-
-<p align="center">
-<picture>
-<source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/heatmap?username=mahmoud-sayed404&theme=github-dark&v=recruiter-heatmap-1&mode=light" />
-<img src="https://www.gitskins.com/api/section/heatmap?username=mahmoud-sayed404&theme=github-dark&v=recruiter-heatmap-1&mode=dark" width="100%" alt="Contribution activity" />
-</picture>
-</p>
-
-<hr />
-<table width="100%">
-<tr>
-<td width="65%" valign="middle"><h2>Let's build something useful</h2><p>Interested in AI & ML collaborations, learning opportunities, and practical engineering projects.</p></td>
-<td width="35%" align="right" valign="middle"><a href="https://www.linkedin.com/in/mahmoud-mohamed-089a68341">LinkedIn</a> · <a href="https://github.com/mahmoud-sayed404">GitHub</a></td>
-</tr>
-</table>
-<p align="center"><sub>Mahmoud M Sayed · Keep learning. Keep building. · Inspired by <a href="https://www.gitskins.com/github-profile-readme-generator">GitSkins</a></sub></p>
+<div align="center">
+<sub>Keep learning. Keep building.</sub>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=90&section=footer&color=0:020617,100:0891b2" alt="Footer" />
+</div>
