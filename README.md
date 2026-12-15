@@ -34,28 +34,10 @@ I'm a Computer Science student based in Egypt, focused on Artificial Intelligenc
 
 | Project | Focus |
 | --- | --- |
-| [Olist Late Delivery Risk Predictor](https://github.com/abdullah-626/late-delivery-risk-olist) | Team ML project; Random Forest, preprocessing, hyperparameter tuning and evaluation |
+| [Olist Late Delivery Risk Predictor](https://github.com/abdullah-626/late-delivery-risk-olist) | Collaborative machine learning project for predicting e-commerce delivery delays |
 | [Cpp-DSA](https://github.com/mahmoud-sayed404/Cpp-DSA) | Data structures and algorithms in C++ |
 | [Cpp-Projects](https://github.com/mahmoud-sayed404/Cpp-Projects) | C++ programming practice |
 | [Computer Graphics Project](https://github.com/mahmoud-sayed404/Computer-Graphics-Project) | Computer graphics programming |
-
-<details>
-<summary><b>Explore my Random Forest experiment</b></summary>
-
-<br>
-
-My contribution to the Olist team project focused on training and tuning a Random Forest classifier for late delivery risk prediction on an imbalanced dataset.
-
-| Validation metric | Baseline | Tuned |
-| --- | ---: | ---: |
-| Average Precision | 0.2303 | **0.2495** |
-| ROC-AUC | 0.7571 | **0.7867** |
-| Recall | 0.0144 | **0.2660** |
-| F1-score | 0.0280 | **0.2885** |
-
-Stratified random validation split; final test results are not reported here. The tuned model improves recall but still misses many late deliveries at the default threshold.
-
-</details>
 
 ## GitHub Analytics
 
@@ -81,4 +63,3 @@ I'm interested in learning, collaborating on AI and ML projects, and connecting 
 <div align="center">
 <sub>Keep learning. Keep building.</sub>
 </div>
-
