@@ -1,0 +1,343 @@
+
+name: Update GitHub Profile Stats
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-stats
+  cancel-in-progress: false
+
+jobs:
+  update-stats:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate Emerald GitHub Statistics
+        env:
+          GH_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+        run: |
+          python <<'PY'
+          import os
+          import json
+          import urllib.request
+          from pathlib import Path
+
+          query = """
+          query {
+            viewer {
+              login
+              contributionsCollection {
+                contributionCalendar {
+                  totalContributions
+                  weeks {
+                    contributionDays {
+                      date
+                      weekday
+                      contributionCount
+                    }
+                  }
+                }
+              }
+              repositories(
+                ownerAffiliations: [OWNER]
+                privacy: PUBLIC
+              ) {
+                totalCount
+              }
+              pullRequests {
+                totalCount
+              }
+            }
+          }
+          """
+
+          request = urllib.request.Request(
+              "https://api.github.com/graphql",
+              data=json.dumps({"query": query}).encode(),
+              headers={
+                  "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                  "Content-Type": "application/json",
+                  "User-Agent": "Profile-Stats"
+              }
+          )
+
+          with urllib.request.urlopen(request, timeout=60) as response:
+              result = json.load(response)
+
+          if result.get("errors"):
+              raise RuntimeError(result["errors"])
+
+          user = result["data"]["viewer"]
+
+          if user["login"].lower() != "mahmoud-sayed404":
+              raise RuntimeError("Token belongs to a different GitHub account.")
+
+          calendar = user["contributionsCollection"]["contributionCalendar"]
+
+          contributions = calendar["totalContributions"]
+          repositories = user["repositories"]["totalCount"]
+          prs = user["pullRequests"]["totalCount"]
+
+          bg = "#0D1117"
+          primary = "#059669"
+          accent = "#34D399"
+          text = "#C9D1D9"
+          muted = "#8B949E"
+
+          output = Path("assets/analytics")
+          output.mkdir(parents=True, exist_ok=True)
+
+          stats = f"""
+          <svg xmlns="http://www.w3.org/2000/svg"
+               width="750" height="200"
+               viewBox="0 0 750 200">
+
+            <defs>
+              <linearGradient id="emerald">
+                <stop offset="0%" stop-color="{primary}"/>
+                <stop offset="100%" stop-color="{accent}"/>
+              </linearGradient>
+            </defs>
+
+            <rect x="1" y="1" width="748" height="198"
+                  rx="16" fill="{bg}" stroke="{primary}"/>
+
+            <rect x="25" y="18" width="700" height="4"
+                  rx="2" fill="url(#emerald)"/>
+
+            <g font-family="Arial, sans-serif"
+               text-anchor="middle">
+
+              <text x="375" y="52"
+                    fill="{accent}" font-size="22"
+                    font-weight="bold">
+                GitHub Activity Overview
+              </text>
+
+              <text x="125" y="110"
+                    fill="{accent}" font-size="38"
+                    font-weight="bold">
+                {contributions}
+              </text>
+
+              <text x="125" y="140"
+                    fill="{text}" font-size="13">
+                Yearly Contributions
+              </text>
+
+              <text x="375" y="110"
+                    fill="{accent}" font-size="38"
+                    font-weight="bold">
+                {repositories}
+              </text>
+
+              <text x="375" y="140"
+                    fill="{text}" font-size="13">
+                Public Repositories
+              </text>
+
+              <text x="625" y="110"
+                    fill="{accent}" font-size="38"
+                    font-weight="bold">
+                {prs}
+              </text>
+
+              <text x="625" y="140"
+                    fill="{text}" font-size="13">
+                Pull Requests
+              </text>
+
+              <line x1="250" y1="78" x2="250" y2="150"
+                    stroke="#30363D"/>
+
+              <line x1="500" y1="78" x2="500" y2="150"
+                    stroke="#30363D"/>
+
+              <text x="375" y="178"
+                    fill="{muted}" font-size="11">
+                Automatically updated via GitHub Actions
+              </text>
+
+            </g>
+          </svg>
+          """
+
+          (output / "live-stats.svg").write_text(
+              stats.strip(),
+              encoding="utf-8"
+          )
+
+          # Generate contribution heatmap
+          weeks = calendar["weeks"]
+
+          colors = [
+              "#161B22",
+              "#064E3B",
+              "#047857",
+              "#059669",
+              "#34D399"
+          ]
+
+          days = [
+              day
+              for week in weeks
+              for day in week["contributionDays"]
+          ]
+
+          max_count = max(
+              (day["contributionCount"] for day in days),
+              default=0
+          )
+
+          def get_color(count):
+              if count == 0:
+                  return colors[0]
+
+              level = min(
+                  4,
+                  max(1, (count * 4 + max_count - 1) // max_count)
+              )
+
+              return colors[level]
+
+          cell = 10
+          gap = 3
+          start_x = 40
+          start_y = 72
+
+          width = max(
+              750,
+              start_x + len(weeks) * (cell + gap) + 20
+          )
+
+          height = 210
+
+          elements = [
+              f'<svg xmlns="http://www.w3.org/2000/svg" '
+              f'width="{width}" height="{height}" '
+              f'viewBox="0 0 {width} {height}">',
+
+              f'<rect x="1" y="1" width="{width-2}" '
+              f'height="{height-2}" rx="16" '
+              f'fill="{bg}" stroke="{primary}"/>',
+
+              f'<text x="{width/2}" y="30" '
+              f'text-anchor="middle" fill="{accent}" '
+              f'font-family="Arial" font-size="18" '
+              f'font-weight="bold">Contribution Activity</text>',
+
+              f'<text x="{width/2}" y="48" '
+              f'text-anchor="middle" fill="{muted}" '
+              f'font-family="Arial" font-size="11">'
+              f'{contributions} contributions in the past year</text>'
+          ]
+
+          for label, row in [("Mon", 1), ("Wed", 3), ("Fri", 5)]:
+              y = start_y + row * (cell + gap) + 9
+
+              elements.append(
+                  f'<text x="8" y="{y}" fill="{muted}" '
+                  f'font-family="Arial" font-size="9">'
+                  f'{label}</text>'
+              )
+
+          last_month = None
+          last_label_column = -4
+
+          for col, week in enumerate(weeks):
+              x = start_x + col * (cell + gap)
+
+              week_days = week["contributionDays"]
+
+              if week_days:
+                  date = week_days[0]["date"]
+                  month = date[5:7]
+
+                  if month != last_month and col - last_label_column >= 3:
+                      import datetime
+
+                      label = datetime.date.fromisoformat(date).strftime("%b")
+
+                      elements.append(
+                          f'<text x="{x}" y="65" '
+                          f'fill="{muted}" font-family="Arial" '
+                          f'font-size="9">{label}</text>'
+                      )
+
+                      last_month = month
+                      last_label_column = col
+
+              for day in week_days:
+                  row = day["weekday"]
+                  count = day["contributionCount"]
+                  date = day["date"]
+
+                  y = start_y + row * (cell + gap)
+                  color = get_color(count)
+
+                  elements.append(
+                      f'<rect x="{x}" y="{y}" '
+                      f'width="{cell}" height="{cell}" '
+                      f'rx="2" fill="{color}">'
+                      f'<title>{date}: {count} contributions</title>'
+                      f'</rect>'
+                  )
+
+          legend_x = width - 140
+
+          elements.append(
+              f'<text x="{legend_x-30}" y="187" '
+              f'fill="{muted}" font-family="Arial" '
+              f'font-size="10">Less</text>'
+          )
+
+          for i, color in enumerate(colors):
+              elements.append(
+                  f'<rect x="{legend_x+i*14}" y="177" '
+                  f'width="11" height="11" rx="2" '
+                  f'fill="{color}"/>'
+              )
+
+          elements.append(
+              f'<text x="{legend_x+75}" y="187" '
+              f'fill="{muted}" font-family="Arial" '
+              f'font-size="10">More</text>'
+          )
+
+          elements.append("</svg>")
+
+          (output / "contributions.svg").write_text(
+              "\n".join(elements),
+              encoding="utf-8"
+          )
+
+          print("Emerald statistics generated successfully.")
+          print(f"Contributions: {contributions}")
+          print(f"Repositories: {repositories}")
+          print(f"Pull Requests: {prs}")
+
+          PY
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add assets/analytics/live-stats.svg
+          git add assets/analytics/contributions.svg
+
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Update Emerald profile statistics"
+            git push
+          fi
