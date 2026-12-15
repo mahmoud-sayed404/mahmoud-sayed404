@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" width="491.0" height="219.0" viewBox="0 0 491.0 219.0"><defs><clipPath id="analytics-rounded"><rect x="12" y="12" width="467.0" height="195.0" rx="15" /></clipPath></defs><rect x="12" y="12" width="467.0" height="195.0" rx="15" fill="none" stroke="#70a5eb" stroke-width="20" opacity="0.035"><animate attributeName="opacity" values="0.025;0.11;0.025" dur="4s" repeatCount="indefinite" /></rect><rect x="12" y="12" width="467.0" height="195.0" rx="15" fill="none" stroke="#70a5eb" stroke-width="16" opacity="0.035"><animate attributeName="opacity" values="0.025;0.11;0.025" dur="4s" repeatCount="indefinite" /></rect><rect x="12" y="12" width="467.0" height="195.0" rx="15" fill="none" stroke="#70a5eb" stroke-width="12" opacity="0.035"><animate attributeName="opacity" values="0.025;0.11;0.025" dur="4s" repeatCount="indefinite" /></rect><rect x="12" y="12" width="467.0" height="195.0" rx="15" fill="none" stroke="#70a5eb" stroke-width="8" opacity="0.035"><animate attributeName="opacity" values="0.025;0.11;0.025" dur="4s" repeatCount="indefinite" /></rect><rect x="12" y="12" width="467.0" height="195.0" rx="15" fill="none" stroke="#70a5eb" stroke-width="4" opacity="0.035"><animate attributeName="opacity" values="0.025;0.32;0.025" dur="4s" repeatCount="indefinite" /></rect><g clip-path="url(#analytics-rounded)"><svg width="467.0" height="195.0" viewBox="0.0 0.0 467.0 195.0" fill="none" role="img" aria-labelledby="descId" x="12" y="12">
         <title id="titleId">Mahmoud M Sayed's GitHub Stats, Rank: C</title>
-        <desc id="descId">Total Stars Earned: 0, Total Commits  (last year) : 55, Total PRs: 3, Total Issues: 0, Contributed to (last year): 2</desc>
+        <desc id="descId">Total Stars Earned: 0, Total Commits  (last year) : 65, Total PRs: 3, Total Issues: 0, Contributed to (last year): 2</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -65,7 +65,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 242.8435042732005;
+        stroke-dashoffset: 241.86008034038434;
       }
     }
   
@@ -137,7 +137,7 @@
     </svg>
   
       <text class="stat  bold" x="25" y="12.5">Total Commits (last year):</text>
-      <text class="stat  bold" x="219.01" y="12.5" data-testid="commits">55</text>
+      <text class="stat  bold" x="219.01" y="12.5" data-testid="commits">65</text>
     </g>
   </g><g transform="translate(0, 50)">
     <g class="stagger" style="animation-delay: 750ms" transform="translate(25, 0)">
